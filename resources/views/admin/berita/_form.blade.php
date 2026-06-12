@@ -119,7 +119,7 @@
                             contenteditable="true"
                             data-placeholder="Tuliskan isi berita secara lengkap di sini..."
                         >{!! old('informasi', isset($berita) ? $berita->informasi : '') !!}</div>
-                        <textarea id="informasi" class="field-textarea" name="informasi" hidden required>{{ old('informasi', isset($berita) ? $berita->informasi : '') }}</textarea>
+                        <textarea id="informasi" class="field-textarea" name="informasi" hidden>{{ old('informasi', isset($berita) ? $berita->informasi : '') }}</textarea>
                     </div>
                     @error('informasi')
                         <div class="error-text">{{ $message }}</div>

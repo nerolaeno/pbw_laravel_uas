@@ -860,8 +860,24 @@
                 return;
             }
 
-            form.addEventListener('submit', function () {
+            function syncEditorValue() {
                 textarea.value = editor.innerHTML.trim();
+            }
+
+            editor.addEventListener('input', syncEditorValue);
+            editor.addEventListener('blur', syncEditorValue);
+            syncEditorValue();
+
+            form.addEventListener('submit', function (event) {
+                syncEditorValue();
+
+                var plainText = editor.textContent.trim();
+
+                if (!plainText) {
+                    event.preventDefault();
+                    editor.focus();
+                    window.alert('Konten berita belum diisi.');
+                }
             });
         });
     </script>
